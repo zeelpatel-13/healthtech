@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zeel Patel — Healthcare Technology &amp; Business Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@200;300;400;500&family=Outfit:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080808;
+      --bg-card: #111111;
+      --fg: #EDE8DF;
+      --fg-muted: #6B6560;
+      --gold: #B8956A;
+      --gold-dim: #8a6f4f;
+      --gold-soft: #C9A96E;
+      --serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+      --serif-alt: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+      --sans: "Outfit", "DM Sans", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* ---------- NAV ---------- */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 24px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 360ms ease, backdrop-filter 360ms ease, padding 360ms ease, border-color 360ms ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav.scrolled {
+      background: rgba(8, 8, 8, 0.72);
+      backdrop-filter: blur(14px) saturate(1.1);
+      -webkit-backdrop-filter: blur(14px) saturate(1.1);
+      padding: 16px 56px;
+      border-bottom: 1px solid rgba(184, 149, 106, 0.12);
+    }
+
+    .nav__brand {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      color: var(--fg);
+    }
+
+    .nav__brand em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .nav__links {
+      display: flex;
+      gap: 38px;
+    }
+
+    .nav__links a {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--fg-muted);
+      text-decoration: none;
+      transition: color 220ms ease;
+    }
+
+    .nav__links a:hover {
+      color: var(--gold);
+    }
+
+    /* ---------- SHARED ---------- */
+    .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .label::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .h-serif {
+      font-family: var(--serif);
+      font-weight: 300;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+    }
+
+    .body-text {
+      font-family: var(--sans);
+      font-weight: 200;
+      font-size: 17px;
+      line-height: 1.75;
+      color: #cbc6bd;
+      max-width: 56ch;
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1100ms ease, transform 1100ms cubic-bezier(.2, .6, .2, 1);
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal[data-d="1"] {
+      transition-delay: 90ms;
+    }
+
+    .reveal[data-d="2"] {
+      transition-delay: 180ms;
+    }
+
+    .reveal[data-d="3"] {
+      transition-delay: 270ms;
+    }
+
+    .reveal[data-d="4"] {
+      transition-delay: 360ms;
+    }
+
+    /* Image hover zoom + crosshair */
+    .cine {
+      overflow: hidden;
+      position: relative;
+      cursor: crosshair;
+    }
+
+    .cine img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1600ms cubic-bezier(.2, .6, .2, 1), filter 1600ms ease;
+      filter: saturate(0.55) brightness(0.62) contrast(1.05);
+    }
+
+    .cine:hover img {
+      transform: scale(1.04);
+    }
+
+    .cine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 8, 8, 0.35) 0%, rgba(8, 8, 8, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .hero__img {
+      position: absolute;
+      inset: 0;
+      cursor: crosshair;
+    }
+
+    .hero__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.4) brightness(0.55) contrast(1.08);
+      transform: scale(1.02);
+      transition: transform 8s ease;
+    }
+
+    .hero:hover .hero__img img {
+      transform: scale(1.06);
+    }
+
+    .hero__img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8, 8, 8, 0.55) 0%, rgba(8, 8, 8, 0.25) 35%, rgba(8, 8, 8, 0.85) 100%),
+        radial-gradient(120% 80% at 80% 20%, rgba(8, 8, 8, 0) 0%, rgba(8, 8, 8, 0.55) 75%);
+    }
+
+    .hero__content {
+      position: absolute;
+      left: 56px;
+      bottom: 88px;
+      right: 56px;
+      z-index: 2;
+      max-width: 1100px;
+    }
+
+    .hero__tag {
+      margin-bottom: 28px;
+    }
+
+    .hero__name {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(64px, 11vw, 168px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--fg);
+    }
+
+    .hero__name em {
+      font-style: italic;
+      font-weight: 300;
+      color: #d8d2c5;
+    }
+
+    .hero__sub {
+      font-family: var(--serif-alt);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(22px, 2.4vw, 32px);
+      color: #b8b2a6;
+      margin: 22px 0 0;
+      letter-spacing: 0.005em;
+    }
+
+    .hero__meta {
+      position: absolute;
+      right: 56px;
+      top: 50%;
+      transform: rotate(90deg) translateX(50%);
+      transform-origin: right top;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    .hero__scroll {
+      position: absolute;
+      left: 56px;
+      top: 50%;
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero__scroll::after {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 72px;
+      background: linear-gradient(180deg, var(--gold) 0%, transparent 100%);
+      animation: scrollLine 2.4s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: scaleY(0.6);
+        transform-origin: top;
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+
+    /* ---------- MARQUEE ---------- */
+    .marquee {
+      background: var(--gold);
+      color: #1a1207;
+      overflow: hidden;
+      border-top: 1px solid rgba(0, 0, 0, 0.15);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .marquee__track {
+      display: flex;
+      gap: 64px;
+      padding: 22px 0;
+      white-space: nowrap;
+      animation: marquee 38s linear infinite;
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .marquee__track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .marquee__track span::after {
+      content: "✦";
+      font-family: var(--serif);
+      font-size: 14px;
+      color: rgba(26, 18, 7, 0.55);
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ---------- ABOUT ---------- */
+    .about {
+      padding: 180px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 96px;
+      align-items: stretch;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    .about__img {
+      position: relative;
+      height: 760px;
+      cursor: crosshair;
+      overflow: hidden;
+    }
+
+    .about__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.4) brightness(0.6) contrast(1.05);
+      transition: transform 1600ms cubic-bezier(.2, .6, .2, 1);
+    }
+
+    .about__img:hover img {
+      transform: scale(1.04);
+    }
+
+    .about__img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(8, 8, 8, 0.25) 0%, rgba(8, 8, 8, 0.55) 100%);
+    }
+
+    .about__img-tag {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(237, 232, 223, 0.7);
+      z-index: 2;
+    }
+
+    .about__text {
+      padding-top: 24px;
+    }
+
+    .about__heading {
+      font-size: clamp(48px, 5.2vw, 76px);
+      margin: 28px 0 36px;
+      max-width: 14ch;
+    }
+
+    .about__heading em {
+      font-style: italic;
+      color: #d8d2c5;
+    }
+
+    .stats {
+      margin-top: 72px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid rgba(184, 149, 106, 0.18);
+      border-bottom: 1px solid rgba(184, 149, 106, 0.18);
+    }
+
+    .stat {
+      padding: 36px 24px 36px 0;
+      border-right: 1px solid rgba(184, 149, 106, 0.12);
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat__num {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--fg);
+      margin-bottom: 14px;
+    }
+
+    .stat__num em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .stat__label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--fg-muted);
+      line-height: 1.5;
+    }
+
+    /* ---------- EXPERIENCE ---------- */
+    .experience {
+      padding: 180px 56px;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    .exp__head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-bottom: 96px;
+    }
+
+    .exp__title {
+      font-size: clamp(44px, 4.6vw, 68px);
+      margin: 28px 0 0;
+    }
+
+    .exp__title em {
+      font-style: italic;
+      color: var(--gold-soft);
+    }
+
+    .exp__company {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding-bottom: 8px;
+    }
+
+    .exp__company span {
+      color: var(--fg-muted);
+      margin-left: 14px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(184, 149, 106, 0.10);
+      border: 1px solid rgba(184, 149, 106, 0.10);
+    }
+
+    .card {
+      background: var(--bg-card);
+      padding: 48px 40px 40px;
+      position: relative;
+      transition: background 320ms ease;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: default;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 520ms cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .card:hover {
+      background: #161616;
+    }
+
+    .card__num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+    }
+
+    .card__title {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 26px;
+      line-height: 1.2;
+      color: var(--fg);
+      margin: 24px 0 18px;
+      max-width: 18ch;
+    }
+
+    .card__desc {
+      font-family: var(--sans);
+      font-weight: 200;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #9a948b;
+      max-width: 36ch;
+    }
+
+    .pills {
+      margin-top: 72px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      padding: 10px 18px;
+      border: 1px solid rgba(184, 149, 106, 0.4);
+      color: var(--gold-soft);
+      background: transparent;
+      transition: background 240ms ease, color 240ms ease, border-color 240ms ease;
+    }
+
+    .pill:hover {
+      background: var(--gold);
+      color: #1a1207;
+      border-color: var(--gold);
+    }
+
+    /* ---------- SKILLS ---------- */
+    .skills {
+      padding: 180px 56px;
+      max-width: 1480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.85fr 1.4fr;
+      gap: 120px;
+      border-top: 1px solid rgba(184, 149, 106, 0.12);
+    }
+
+    .skills__heading {
+      font-size: clamp(44px, 4.4vw, 64px);
+      margin: 28px 0 0;
+      max-width: 9ch;
+    }
+
+    .skills__heading em {
+      font-style: italic;
+      color: var(--gold-soft);
+    }
+
+    .skill-rows {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
+      padding: 32px 0;
+      border-bottom: 1px solid rgba(184, 149, 106, 0.10);
+      align-items: baseline;
+    }
+
+    .skill-row:first-child {
+      border-top: 1px solid rgba(184, 149, 106, 0.10);
+    }
+
+    .skill-row__cat {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+    }
+
+    .skill-row__items {
+      font-family: var(--serif-alt);
+      font-weight: 300;
+      font-size: 24px;
+      line-height: 1.5;
+      color: var(--fg);
+    }
+
+    .skill-row__items .dot {
+      color: var(--gold-dim);
+      margin: 0 10px;
+    }
+
+    /* ---------- DOWNLOAD CV ---------- */
+    .cv {
+      position: relative;
+      height: 92vh;
+      min-height: 640px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .cv__img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .cv__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.35) brightness(0.42) contrast(1.1);
+    }
+
+    .cv__img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(60% 60% at 50% 50%, rgba(8, 8, 8, 0.4), rgba(8, 8, 8, 0.85));
+    }
+
+    .cv__content {
+      position: relative;
+      z-index: 2;
+      padding: 0 32px;
+      max-width: 760px;
+    }
+
+    .cv__heading {
+      font-size: clamp(54px, 6.2vw, 96px);
+      margin: 28px 0 28px;
+    }
+
+    .cv__heading em {
+      font-style: italic;
+      color: var(--gold-soft);
+    }
+
+    .cv__body {
+      font-family: var(--sans);
+      font-weight: 200;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #cfc9bf;
+      margin: 0 auto 56px;
+      max-width: 50ch;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 38px;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #1a1207;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background 260ms ease, color 260ms ease, border-color 260ms ease, transform 260ms ease;
+    }
+
+    .btn:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--gold-soft);
+    }
+
+    .btn--ghost:hover {
+      background: var(--gold);
+      color: #1a1207;
+    }
+
+    .btn .arr {
+      font-family: var(--serif);
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact {
+      padding: 200px 56px 160px;
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .contact__heading {
+      font-size: clamp(48px, 5.6vw, 88px);
+      margin: 32px 0 36px;
+    }
+
+    .contact__heading em {
+      font-style: italic;
+      color: var(--gold-soft);
+    }
+
+    .contact__body {
+      font-family: var(--sans);
+      font-weight: 200;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #cfc9bf;
+      margin: 0 auto 64px;
+      max-width: 56ch;
+    }
+
+    .contact__btns {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+
+    .contact__details {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: var(--fg-muted);
+      text-transform: lowercase;
+    }
+
+    .contact__details .dot {
+      color: var(--gold-dim);
+      margin: 0 14px;
+      font-size: 14px;
+    }
+
+    .contact .label {
+      justify-content: center;
+    }
+
+    .contact .label::after {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      border-top: 1px solid rgba(184, 149, 106, 0.25);
+      padding: 36px 56px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+
+    .footer em {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--gold);
+      text-transform: none;
+      letter-spacing: 0.02em;
+      margin: 0 6px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1024px) {
+
+      .nav,
+      .nav.scrolled {
+        padding: 18px 32px;
+      }
+
+      .hero__content {
+        left: 32px;
+        right: 32px;
+        bottom: 56px;
+      }
+
+      .hero__meta,
+      .hero__scroll {
+        display: none;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 120px 32px;
+      }
+
+      .about__img {
+        height: 520px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat:nth-child(2) {
+        border-right: none;
+      }
+
+      .stat:nth-child(1),
+      .stat:nth-child(2) {
+        border-bottom: 1px solid rgba(184, 149, 106, 0.12);
+      }
+
+      .experience {
+        padding: 120px 32px;
+      }
+
+      .exp__head {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .skills {
+        grid-template-columns: 1fr;
+        gap: 56px;
+        padding: 120px 32px;
+      }
+
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 24px 0;
+      }
+
+      .skill-row__items {
+        font-size: 20px;
+      }
+
+      .contact {
+        padding: 140px 32px 100px;
+      }
+
+      .footer {
+        padding: 28px 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav__links {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: none !important;
+        border-bottom: 1px solid rgba(184, 149, 106, 0.12);
+      }
+
+      .stat:last-child {
+        border-bottom: none;
+      }
+
+      .stat__num {
+        font-size: 44px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="#top" class="nav__brand">Zeel <em>Patel</em></a>
+    <div class="nav__links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#cv">Resume</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero__img cine">
+      <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=2400&q=80"
+        alt="Dark pharmaceutical laboratory" />
+    </div>
+    <div class="hero__scroll">Scroll</div>
+    <div class="hero__meta">Portfolio — MMXXV · Ahmedabad, IN</div>
+    <div class="hero__content">
+      <div class="hero__tag label reveal">Pharmaceutical CRM Specialist · Ahmedabad, India</div>
+      <h1 class="hero__name reveal" data-d="1">Zeel <em>Patel</em></h1>
+      <p class="hero__sub reveal" data-d="2">Healthcare Technology &amp; Business Analyst</p>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Angular 19</span><span>NestJS Microservices</span><span>MySQL</span><span>Pharma CRM</span><span>Business
+        Analysis</span><span>Market Intelligence</span><span>Drug-Disease
+        Mapping</span><span>TypeScript</span><span>Workflow Automation</span>
+      <span>Angular 19</span><span>NestJS Microservices</span><span>MySQL</span><span>Pharma CRM</span><span>Business
+        Analysis</span><span>Market Intelligence</span><span>Drug-Disease
+        Mapping</span><span>TypeScript</span><span>Workflow Automation</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about__img cine reveal">
+      <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1600&q=80"
+        alt="Scientist in pharmaceutical research laboratory" />
+      <div class="about__img-tag">Fig. 01 — In Practice</div>
+    </div>
+    <div class="about__text">
+      <div class="label reveal">About</div>
+      <h2 class="h-serif about__heading reveal" data-d="1">Where Science <em>Meets</em> Software.</h2>
+      <p class="body-text reveal" data-d="2">
+        Healthcare Technology &amp; Business Analyst with 3+ years designing and building pharmaceutical CRM systems. My
+        B.Sc. in Microbiology gives me domain knowledge most technologists don't have.
+      </p>
+      <p class="body-text reveal" data-d="3" style="margin-top: 24px;">
+        At Dharmanandan Export Pvt. Ltd. I built a full-scale pharma CRM from scratch — Angular 19, NestJS
+        microservices, MySQL — covering sales, logistics, regulatory documentation, and market intelligence.
+      </p>
+
+      <div class="stats reveal" data-d="4">
+        <div class="stat">
+          <div class="stat__num">3<em>+</em></div>
+          <div class="stat__label">Years Pharma CRM</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">12<em>+</em></div>
+          <div class="stat__label">CRM Modules Built</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">6.<em>5</em></div>
+          <div class="stat__label">IELTS Band Score</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num"><em>∞</em></div>
+          <div class="stat__label">Therapeutic Segments Mapped</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience" id="experience">
+    <div class="exp__head">
+      <div>
+        <div class="label reveal">Experience</div>
+        <h2 class="h-serif exp__title reveal" data-d="1">Healthcare Technology &amp; <em>Business Analyst</em></h2>
+      </div>
+      <div class="exp__company reveal" data-d="2">Dharmanandan Export Pvt. Ltd. <span>April 2023 – Present</span></div>
+    </div>
+
+    <div class="cards reveal">
+      <div class="card">
+        <div class="card__num">01 / Architecture</div>
+        <div>
+          <h3 class="card__title">CRM Architecture &amp; Design</h3>
+          <p class="card__desc">Schema, service boundaries, and module relationships for a sales-to-regulatory pharma
+            CRM.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__num">02 / Database</div>
+        <div>
+          <h3 class="card__title">Pharmaceutical Product Database</h3>
+          <p class="card__desc">Drug catalogue, disease mappings, and therapeutic segment hierarchy at production scale.
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__num">03 / Engineering</div>
+        <div>
+          <h3 class="card__title">Full-Stack Development — Angular 19 + NestJS + MySQL</h3>
+          <p class="card__desc">End-to-end implementation across frontend, microservices, and persistence.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__num">04 / Process</div>
+        <div>
+          <h3 class="card__title">Business Process Engineering</h3>
+          <p class="card__desc">Mapped, codified, and automated sales, logistics, and regulatory workflows.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__num">05 / Intelligence</div>
+        <div>
+          <h3 class="card__title">Market Intelligence &amp; Analytics</h3>
+          <p class="card__desc">Competitor mapping, opportunity tracking, and reporting layers for leadership.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__num">06 / Design</div>
+        <div>
+          <h3 class="card__title">UX Design &amp; Stakeholder Liaison</h3>
+          <p class="card__desc">Translated field-team needs into clean, fast, low-friction interfaces.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pills reveal" data-d="2">
+      <span class="pill">Angular 19</span>
+      <span class="pill">NestJS</span>
+      <span class="pill">MySQL</span>
+      <span class="pill">TypeScript</span>
+      <span class="pill">REST APIs</span>
+      <span class="pill">Microservices</span>
+      <span class="pill">Business Analysis</span>
+      <span class="pill">Pharma Export</span>
+      <span class="pill">Workflow Automation</span>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div>
+      <div class="label reveal">Capabilities</div>
+      <h2 class="h-serif skills__heading reveal" data-d="1">Domain &amp; <em>Technical</em> Depth.</h2>
+    </div>
+    <div class="skill-rows reveal" data-d="2">
+      <div class="skill-row">
+        <div class="skill-row__cat">Programming</div>
+        <div class="skill-row__items">TypeScript<span class="dot">·</span>JavaScript<span class="dot">·</span>Angular
+          19<span class="dot">·</span>NestJS<span class="dot">·</span>Node.js<span class="dot">·</span>REST APIs</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row__cat">Database</div>
+        <div class="skill-row__items">MySQL<span class="dot">·</span>Schema Design<span class="dot">·</span>DB
+          Architecture<span class="dot">·</span>Query Optimization</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row__cat">Business Analysis</div>
+        <div class="skill-row__items">CRM Design<span class="dot">·</span>Process Mapping<span class="dot">·</span>UX
+          Analysis<span class="dot">·</span>Stakeholder Management</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row__cat">Pharma Domain</div>
+        <div class="skill-row__items">Drug-Disease Mapping<span class="dot">·</span>Therapeutic Segments<span
+            class="dot">·</span>GMP<span class="dot">·</span>Regulatory Docs</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row__cat">Data &amp; Tools</div>
+        <div class="skill-row__items">Market Intelligence<span class="dot">·</span>Advanced Excel<span
+            class="dot">·</span>Data Analysis<span class="dot">·</span>ChatGPT</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-row__cat">Languages</div>
+        <div class="skill-row__items">English (Professional)<span class="dot">·</span>Gujarati (Native)<span
+            class="dot">·</span>Hindi (Fluent)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD CV -->
+  <section class="cv" id="cv">
+    <div class="cv__img">
+      <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=2400&q=80"
+        alt="Microscope in dark laboratory" />
+    </div>
+    <div class="cv__content">
+      <div class="label reveal" style="justify-content:center;">Curriculum Vitae</div>
+      <h2 class="h-serif cv__heading reveal" data-d="1">Download My <em>Resume</em>.</h2>
+      <p class="cv__body reveal" data-d="2">Full CV with detailed experience, skills, and pharmaceutical domain
+        expertise — ready for review.</p>
+
+      <a class="btn reveal" data-d="3"
+        href="https://docs.google.com/document/d/1ee7k0hJAy9xrSrjbruIhOedBba3B_Crq/export?format=docx" target="_blank">
+        Download .docx <span class="arr">↓</span>
+      </a>
+
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="label reveal">Contact</div>
+    <h2 class="h-serif contact__heading reveal" data-d="1">Let's Build Something <em>Together</em>.</h2>
+    <p class="contact__body reveal" data-d="2">
+      Seeking roles in healthcare technology, pharma-tech, business analysis, or CRM implementation — globally.
+    </p>
+    <div class="contact__btns reveal" data-d="3">
+      <a class="btn" href="mailto:zeelpatel3255@gmail.com">Send an Email
+        <span class="arr">→</span></a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn Profile <span
+          class="arr">→</span></a>
+    </div>
+    <div class="contact__details reveal" data-d="4">
+      zeelpatel3255@gmail.com<span class="dot">·</span>Ahmedabad, India<span class="dot">·</span>Ahmedabad, India
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    Zeel Patel <em>—</em> Open to International Opportunities · 2025
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script>
+    // Nav scroll state
+    const nav = document.getElementById('nav');
+    const onScroll = () => {
+      if (window.scrollY > 40) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+
+</body>
+
+</html>
